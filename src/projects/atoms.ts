@@ -232,7 +232,10 @@ const makeResource = ({
         unitCost: !isBoolean ? currentExchangeRate || exchangeRate : 0,
       },
     },
-    icon: isCredit ? "credit" : resourceType.toLowerCase(),
+    // The API can send a resource with nothing but amounts (older xras_api
+    // builds did this for resources with no repository key); one such resource
+    // must not crash the whole My Projects page.
+    icon: isCredit ? "credit" : (resourceType || "").toLowerCase(),
     isActive: allocationState == "active",
     isBoolean,
     isCredit,
@@ -240,7 +243,7 @@ const makeResource = ({
     isUnderReview: false,
     isNew: false,
     minimumExchange: minimumExchange,
-    name: displayResourceName.trim(),
+    name: (displayResourceName || "").trim(),
     negativeOnly: negativeOnly ?? false,
     questions: (attributeSets || [])
       .filter(({ isActive }: any) => isActive)

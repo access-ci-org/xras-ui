@@ -545,6 +545,27 @@ describe("fetchProjectsListAtom (raw API shape transform)", () => {
     expect(state.projects["ABC123"].users[0].canChangeRoles).toBeUndefined();
   });
 
+  // xras_api used to send action resources that had no repository key (e.g.
+  // NAIRR event participation resources) with only their amounts, and
+  // makeResource threw on `resourceType.toLowerCase()`.
+  it("tolerates an action resource with no details beyond its amount", async () => {
+    const project = rawProject();
+    project.requests[0].actions[0].resources.push({ amountRequested: 1 } as any);
+    server.use(
+      http.get(`${defaultRoutes.projects_path()}.json`, () => HttpResponse.json({ result: [project] })),
+    );
+
+    const store = createStore();
+    await store.set(fetchProjectsListAtom, "ghopper");
+
+    const bare = store.get(apiStateAtom).requests[555].actions[0].resources.find(
+      (r) => r.resourceId === undefined,
+    )!;
+    expect(bare.icon).toBe("");
+    expect(bare.name).toBe("");
+    expect(bare.requested).toBe(1);
+  });
+
   // `reportsUsage` is host-supplied (xras_submit_nairr marks resources that
   // don't report usage to accounting); ACCESS never sends it, so absent has to
   // mean "reports usage" and keep amountUsed.
