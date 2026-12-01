@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.44.2](https://github.com/access-ci-org/xras-ui/compare/v0.44.1...v0.44.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **projects:** handle resources with missing type and display name ([fb71552](https://github.com/access-ci-org/xras-ui/commit/fb71552da6b518eefc6b88c184ecb6b2428f95d5))
+
 ## [0.44.1](https://github.com/access-ci-org/xras-ui/compare/v0.44.0...v0.44.1) (2026-11-16)
 
 
