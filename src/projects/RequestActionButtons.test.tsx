@@ -128,6 +128,31 @@ describe("RequestActionButtons", () => {
     );
   });
 
+  it("links Submit Progress Report to the new-action route with the Progress Report action type", () => {
+    const request = makeRequest({
+      allowedActions: { "Progress Report": { name: "Progress Report", resources: [] } } as AllowedActionsMap,
+      actions: [makeAction({ allowedOperations: [] })],
+    });
+    renderButtons(request);
+
+    const link = screen.getByRole("link", { name: /Submit Progress Report/ });
+    expect(link).toHaveAttribute(
+      "href",
+      "https://allocations.access-ci.org/requests/42/actions/new?action_type=Progress+Report",
+    );
+    expect(screen.queryByRole("link", { name: /Submit Final Report/ })).toBeNull();
+  });
+
+  it("does not show Submit Progress Report when Progress Report is not an allowed action", () => {
+    const request = makeRequest({
+      allowedActions: { "Final Report": { name: "Final Report", resources: [] } } as AllowedActionsMap,
+      actions: [makeAction({ allowedOperations: [] })],
+    });
+    renderButtons(request);
+
+    expect(screen.queryByRole("link", { name: /Submit Progress Report/ })).toBeNull();
+  });
+
   it("shows Edit and Delete for the request-level action when allowed, and Delete toggles that action's delete modal", async () => {
     const user = userEvent.setup();
     const request = makeRequest({

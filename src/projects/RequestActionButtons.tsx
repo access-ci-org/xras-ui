@@ -1,5 +1,5 @@
 import { useAtomValue } from "jotai";
-import { CalendarPlus, FileCheck, Pencil, Trash2, type LucideIcon } from "lucide-react";
+import { CalendarPlus, FileCheck, FileText, Pencil, Trash2, type LucideIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { useRequest } from "./helpers/hooks";
 import { routesAtom } from "../shared/routes";
@@ -29,6 +29,12 @@ export default function RequestActionButtons({
           toggleActionsModal();
         },
         CalendarPlus,
+      ]);
+    if ("Progress Report" in allowedActions)
+      buttons.push([
+        "Submit Progress Report",
+        `${routes.request_action_path(requestId, "new")}?action_type=Progress+Report`,
+        FileText,
       ]);
     if ("Final Report" in allowedActions)
       buttons.push([
