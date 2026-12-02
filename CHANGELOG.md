@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.45.0](https://github.com/access-ci-org/xras-ui/compare/v0.44.2...v0.45.0) (2026-12-02)
+
+
+### Features
+
+* **projects:** add progress report button ([87e8b6a](https://github.com/access-ci-org/xras-ui/commit/87e8b6a43d9f46a24369be9bc1f74fff8e74f556))
+
 ## [0.44.2](https://github.com/access-ci-org/xras-ui/compare/v0.44.1...v0.44.2) (2026-12-01)
 
 
