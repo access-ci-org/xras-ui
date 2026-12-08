@@ -149,7 +149,8 @@ export const grantSearchAtom = atom(null, async (get, set) => {
 export const publicationsAtom = atom<PublicationSummary[]>([]);
 export const publicationsLoadedAtom = atom(false);
 export const usePaginationAtom = atom(true);
-export const pageAtom = atom<PageInfo>({ current: 0, last: 1 });
+const INITIAL_PAGE: PageInfo = { current: 0, last: 1 };
+export const pageAtom = atom<PageInfo>(INITIAL_PAGE);
 
 export const filterSelectionsAtom = atom<FilterSelections>({
   createdBy: [],
@@ -210,8 +211,12 @@ export const resetFiltersAtom = atom(null, (get, set) => {
   });
 });
 
+// Starts a new search from the first page. `getPublicationsAtom` requests the
+// page after `pageAtom.current`, so leaving the page alone would make the
+// first search after a filter change skip the first page of its results.
 export const resetPublicationsAtom = atom(null, (_get, set) => {
   set(publicationsAtom, []);
+  set(pageAtom, INITIAL_PAGE);
 });
 
 export const getPublicationsAtom = atom(null, async (get, set) => {

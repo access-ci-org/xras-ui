@@ -571,6 +571,26 @@ describe("resetPublicationsAtom", () => {
 
     expect(store.get(publicationsAtom)).toEqual([]);
   });
+
+  it("makes the next paginated search request the first page", async () => {
+    let requestedPage: string | null = null;
+    server.use(
+      http.get("/search/publications", ({ request }) => {
+        requestedPage = new URL(request.url).searchParams.get("page");
+        return HttpResponse.json({
+          publications: [],
+          pagination: { current_page: 1, last_page: 1 },
+        });
+      }),
+    );
+    const store = createStore();
+    store.set(pageAtom, { current: 3, last: 5 });
+
+    store.set(resetPublicationsAtom);
+    await store.set(getPublicationsAtom);
+
+    expect(requestedPage).toBe("1");
+  });
 });
 
 describe("getPublicationsAtom", () => {
