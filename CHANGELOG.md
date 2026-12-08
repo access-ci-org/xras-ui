@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.45.1](https://github.com/access-ci-org/xras-ui/compare/v0.45.0...v0.45.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **publications:** reset page when filters change ([f417bb8](https://github.com/access-ci-org/xras-ui/commit/f417bb80563215aa9790c996aa3d20d162d132dd))
+
 ## [0.45.0](https://github.com/access-ci-org/xras-ui/compare/v0.44.2...v0.45.0) (2026-12-02)
 
 
