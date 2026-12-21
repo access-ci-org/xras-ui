@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.45.2](https://github.com/access-ci-org/xras-ui/compare/v0.45.1...v0.45.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** update dependencies with security advisories ([906caa9](https://github.com/access-ci-org/xras-ui/commit/906caa96dc27939009c46532652146ba9f554d47))
+
 ## [0.45.1](https://github.com/access-ci-org/xras-ui/compare/v0.45.0...v0.45.1) (2026-12-08)
 
 
